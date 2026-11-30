@@ -266,3 +266,51 @@ function eventodblClick() {
   document.body.style.backgroundColor = "green";
 }
 ```
+
+/*Pra mesma div ficar vermelha ao mouse passar e azul quando ele sair. */
+
+Ou voce pode  fazer assim: 
+
+<div id=”teste” onmouseover=”viraZaul()” onmouseover=”viraVermelho()” style =”height: 200px; width=”80%; background: blue; margin: auto auto;”></div>
+
+Function viraVermeho(){
+Let div = document.getElementById(“teste”);
+Div.style.backgroundColor = “red”;
+}
+
+Function viraAzul(){
+Let div = document.getElementById(“teste”);
+Div.style.backgroundColor = “blue”;
+}
+
+
+
+
+
+Onmousemove 
+
+<div id=”teste” onmousemove=”adicionaTexto()” style =”height: 200px; width=”80%; background: blue; margin: auto auto;”></div>
+
+Function adicionaTextol(){
+Let p = document.getElementById(“texte”);
+p.append(‘O Mouse Moveu<br>’) ;
+}
+
+<p id=”texto”></p>
+
+.append é para adicionar
+
+Onmousedown - Quando Segura o click do mouse 
+ onmouseup - Quando solta o click do mouse 
+
+<body Onmousedown=”Alert(‘Clicou na Tela’)”>
+<body Onmouseup=”Alert(‘Clicou na Tela’)”>
+
+
+
+Eventos Relacionados aos campos do tipo input 
+
+Onfocus
+
+<input onfocus=”console.log(‘campo focado’)” id=”campoTexto” style=”padding:80px; ” font-size:40px; type=”text”; placeholder=”Digite alguma Coisa”; value=”já vem com Texto”>
+
