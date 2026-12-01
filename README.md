@@ -10,7 +10,9 @@ Repositório de consulta rápida com estruturas essenciais, truques e snippets d
 3. [Menu NavBar](#3-menu-navbar)
 4. [Media Queries (Responsividade)](#4-media-queries-responsividade)
 5. [Cards com Flexbox](#5-cards-com-flexbox)
-6. [Eventos em JavaScript](#6-eventos-em-javascript)
+6. [Eventos de Clique em JavaScript](#6-eventos-de-clique-em-javascript)
+7. [Eventos de Mouse em JavaScript](#7-eventos-de-mouse-em-javascript)
+8. [Eventos de Input / Formulário em JavaScript](#8-eventos-de-input--formulário-em-javascript)
 
 ---
 
@@ -164,7 +166,7 @@ Breakpoints padrão para adaptar o layout a diferentes tamanhos de tela (Mobile,
 ```html
 <div class="cardContainer">
   <div class="card">
-    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPyt9o2vV7qbUzPXo1bet8BsmumaYMNWALTk29xdsx5A&s=10" alt="Imagem do Card">
+    <img src="[https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPyt9o2vV7qbUzPXo1bet8BsmumaYMNWALTk29xdsx5A&s=10](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPyt9o2vV7qbUzPXo1bet8BsmumaYMNWALTk29xdsx5A&s=10)" alt="Imagem do Card">
 
     <div class="cardContent">
       <h3>Card Title</h3>
@@ -226,7 +228,7 @@ Breakpoints padrão para adaptar o layout a diferentes tamanhos de tela (Mobile,
 
 ---
 
-## 6. Eventos em JavaScript
+## 6. Eventos de Clique em JavaScript
 
 ### Evento de Clique Simples (`onclick`)
 **HTML:**
@@ -267,50 +269,81 @@ function eventodblClick() {
 }
 ```
 
-/*Pra mesma div ficar vermelha ao mouse passar e azul quando ele sair. */
+---
 
-Ou voce pode  fazer assim: 
+## 7. Eventos de Mouse em JavaScript
 
-<div id=”teste” onmouseover=”viraZaul()” onmouseover=”viraVermelho()” style =”height: 200px; width=”80%; background: blue; margin: auto auto;”></div>
+### Passar e Tirar o Mouse (`onmouseover` e `onmouseout`)
+Faz a mesma `<div>` ficar vermelha quando o mouse passa por cima (`onmouseover`) e voltar para azul quando o mouse sai (`onmouseout`).
 
-Function viraVermeho(){
-Let div = document.getElementById(“teste”);
-Div.style.backgroundColor = “red”;
+**HTML:**
+```html
+<div id="teste" 
+     onmouseover="viraVermelho()" 
+     onmouseout="viraAzul()" 
+     style="height: 200px; width: 80%; background: blue; margin: auto auto;">
+</div>
+```
+
+**JavaScript:**
+```javascript
+function viraVermelho() {
+  let div = document.getElementById("teste");
+  div.style.backgroundColor = "red";
 }
 
-Function viraAzul(){
-Let div = document.getElementById(“teste”);
-Div.style.backgroundColor = “blue”;
+function viraAzul() {
+  let div = document.getElementById("teste");
+  div.style.backgroundColor = "blue";
 }
+```
 
+### Movimento do Mouse (`onmousemove`)
+Dispara continuamente enquanto o cursor se movimenta dentro do elemento. O método `.append()` insere conteúdo ao final do elemento selecionado.
 
+**HTML:**
+```html
+<div id="teste" 
+     onmousemove="adicionaTexto()" 
+     style="height: 200px; width: 80%; background: blue; margin: auto auto;">
+</div>
 
+<p id="texto"></p>
+```
 
-
-Onmousemove 
-
-<div id=”teste” onmousemove=”adicionaTexto()” style =”height: 200px; width=”80%; background: blue; margin: auto auto;”></div>
-
-Function adicionaTextol(){
-Let p = document.getElementById(“texte”);
-p.append(‘O Mouse Moveu<br>’) ;
+**JavaScript:**
+```javascript
+function adicionaTexto() {
+  let p = document.getElementById("texto");
+  p.append('O Mouse Moveu ');
 }
+```
 
-<p id=”texto”></p>
+### Segurar e Soltar o Clique (`onmousedown` e `onmouseup`)
+* **`onmousedown`:** Dispara no momento em que o botão do mouse é pressionado/segurado.
+* **`onmouseup`:** Dispara no momento em que o botão do mouse é solto.
 
-.append é para adicionar
+**HTML:**
+```html
+<body onmousedown="alert('Clicou na Tela')" onmouseup="alert('Soltou o Clique')">
+  <!-- Conteúdo da página -->
+</body>
+```
 
-Onmousedown - Quando Segura o click do mouse 
- onmouseup - Quando solta o click do mouse 
+---
 
-<body Onmousedown=”Alert(‘Clicou na Tela’)”>
-<body Onmouseup=”Alert(‘Clicou na Tela’)”>
+## 8. Eventos de Input / Formulário em JavaScript
 
+### Foco no Campo (`onfocus`)
+Dispara assim que o usuário clica ou navega (com `Tab`) para dentro de um campo de formulário.
 
-
-Eventos Relacionados aos campos do tipo input 
-
-Onfocus
-
-<input onfocus=”console.log(‘campo focado’)” id=”campoTexto” style=”padding:80px; ” font-size:40px; type=”text”; placeholder=”Digite alguma Coisa”; value=”já vem com Texto”>
-
+**HTML:**
+```html
+<input 
+  onfocus="console.log('Campo focado')" 
+  id="campoTexto" 
+  style="padding: 80px; font-size: 40px;" 
+  type="text" 
+  placeholder="Digite alguma coisa" 
+  value="Já vem com Texto">
+```
